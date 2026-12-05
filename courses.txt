@@ -1,0 +1,11 @@
+# CODE|Title|Prerequisites (comma separated, empty if none)
+MTH1|Mathematics I|
+PRG1|Programming I|
+MTH2|Mathematics II|MTH1
+PRG2|Object-Oriented Programming|PRG1
+DBS|Database Systems|PRG1
+DSA|Data Structures and Algorithms|PRG2,MTH2
+WEB|Web Systems|DBS,PRG2
+OS|Operating Systems|DSA
+AI|Artificial Intelligence|DSA,MTH2
+PRJ|Final Year Project|OS,WEB,AI
