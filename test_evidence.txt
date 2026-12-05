@@ -1,0 +1,156 @@
+TEST EVIDENCE - 2205 ST Data Structures and Algorithms (December 2026)
+Compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Flags   : -std=c++17 -Wall -Wextra -g -fsanitize=address,undefined
+
+################ q1_ranking ################
+Ranking of the 8 check records (16 comparisons):
+   1. Ekwaru   id= 590  dues=50
+   2. Akello   id= 305  dues=45
+   3. Ochieng  id= 478  dues=35
+   4. Gulu     id= 367  dues=35
+   5. Babirye  id= 112  dues=20
+   6. Dembe    id= 221  dues=20
+   7. Hassan   id= 254  dues=15
+   8. Faith    id= 143  dues=10
+[PASS] ranking matches hand trace (stable: Ochieng before Gulu, Babirye before Dembe)
+[PASS] merge sort made 16 comparisons, as in the hand trace
+[PASS] findById(478) -> Ochieng
+[PASS] findById(112) -> Babirye (smallest id)
+[PASS] findById(590) -> Ekwaru (largest id)
+[PASS] findById(999) -> not found
+Empty register:
+  (register is empty - nothing to rank)
+[PASS] rank() of an empty register returns an empty list
+[PASS] findById on an empty register returns not found
+[PASS] single-record register works
+[PASS] 5000 random vendors: identical to std::stable_sort (so stable)
+[PASS] 5000 vendors: every sampled id found, a missing id rejected
+ALL TESTS PASSED
+[exit status: 0]
+
+################ q2_trace ################
+Luggage boot
+  load P1 -> boot (bottom..top): [P1]
+  load P2 -> boot (bottom..top): [P1, P2]
+  load P3 -> boot (bottom..top): [P1, P2, P3]
+  load P4 -> boot (bottom..top): [P1, P2, P3, P4]
+  removed: P4
+  unload -> boot (bottom..top): [P1, P2, P3]
+  removed: P3
+  unload -> boot (bottom..top): [P1, P2]
+  load P5 -> boot (bottom..top): [P1, P2, P5]
+Boarding line (capacity 4)
+  start -> head=0 tail=0 count=0 line (front..back): []
+  join A -> head=0 tail=1 count=1 line (front..back): [A]
+  join B -> head=0 tail=2 count=2 line (front..back): [A, B]
+  join C -> head=0 tail=3 count=3 line (front..back): [A, B, C]
+  boarded: A
+  board -> head=1 tail=3 count=2 line (front..back): [B, C]
+  join D -> head=1 tail=0 count=3 line (front..back): [B, C, D]
+  join E -> head=1 tail=1 count=4 line (front..back): [B, C, D, E]
+  join F (REFUSED - line full) -> head=1 tail=1 count=4 line (front..back): [B, C, D, E]
+  boarded: B
+  board -> head=2 tail=1 count=3 line (front..back): [C, D, E]
+Printing the boot without losing parcels
+  helper-stack print: [P1, P2, P5]
+  after helper-stack print (unchanged) -> boot (bottom..top): [P1, P2, P5]
+[exit status: 0]
+
+################ q2_tests ################
+T1 stack LIFO order, size, top
+T2 removing from an EMPTY boot reports an error
+T3 queue FIFO order
+T4 joining a FULL line is refused and changes nothing
+T5 circular wrap-around of head and tail
+T6 dequeue from an empty line; capacity 0 rejected
+T7 stack frees all memory: 100000 nodes, clear(), destructor, move
+ALL 7 TESTS PASSED (failed checks: 0)
+[exit status: 0]
+
+################ q5_knapsack ################
+DP table dp[i][w], rows i = 0..4 (after A, B, C, D), columns w = 0..10
+      w:   0   1   2   3   4   5   6   7   8   9  10
+  i=0       0   0   0   0   0   0   0   0   0   0   0
+  i=1A      0   0   0   0   0   0  30  30  30  30  30
+  i=2B      0   0   0  14  14  14  30  30  30  44  44
+  i=3C      0   0   0  14  16  16  30  30  30  44  46
+  i=4D      0   0   9  14  16  23  30  30  39  44  46
+Paper example (capacity 10)
+  best value = 46, weight used = 10, load: A C
+[PASS] paper example: A + C, value 46, weight 10
+Test: a consignment heavier than the truck (capacity 10)
+  best value = 10, weight used = 5, load: Small
+[PASS] heavier-than-truck item is never loaded
+Test: capacity 0 (capacity 0)
+  best value = 0, weight used = 0, load: (nothing)
+[PASS] capacity 0 -> value 0, nothing loaded
+Test: no consignments (capacity 10)
+  best value = 0, weight used = 0, load: (nothing)
+[PASS] empty consignment list -> value 0
+Test: everything fits (capacity 20)
+  best value = 69, weight used = 15, load: A B C D
+[PASS] capacity 20 -> all four loaded, value 69
+[PASS] negative capacity rejected
+ALL TESTS PASSED
+[exit status: 0]
+
+################ q4_planner (valid input: courses.txt) ################
+Vertices: 10   Edges: 13
+Adjacency list (course -> courses that need it):
+  MTH1 -> MTH2
+  PRG1 -> PRG2 DBS
+  MTH2 -> DSA AI
+  PRG2 -> DSA WEB
+  DBS -> WEB
+  DSA -> OS AI
+  WEB -> PRJ
+  OS -> PRJ
+  AI -> PRJ
+  PRJ -> (none)
+
+Valid course order:
+  MTH1, PRG1, MTH2, PRG2, DBS, DSA, WEB, OS, AI, PRJ
+
+Earliest semester for each course:
+  MTH1  semester 1   (Mathematics I)
+  PRG1  semester 1   (Programming I)
+  MTH2  semester 2   (Mathematics II)
+  PRG2  semester 2   (Object-Oriented Programming)
+  DBS  semester 2   (Database Systems)
+  DSA  semester 3   (Data Structures and Algorithms)
+  WEB  semester 3   (Web Systems)
+  OS  semester 4   (Operating Systems)
+  AI  semester 4   (Artificial Intelligence)
+  PRJ  semester 5   (Final Year Project)
+Minimum number of semesters: 5
+[exit status: 0]
+
+################ q4_planner (cycle: courses_cycle.txt) ################
+Vertices: 10   Edges: 14
+Adjacency list (course -> courses that need it):
+  MTH1 -> MTH2
+  PRG1 -> PRG2 DBS
+  MTH2 -> DSA AI
+  PRG2 -> DSA WEB
+  DBS -> WEB
+  DSA -> PRG2 OS AI
+  WEB -> PRJ
+  OS -> PRJ
+  AI -> PRJ
+  PRJ -> (none)
+
+NO VALID COURSE ORDER EXISTS: the prerequisites contain a cycle.
+Only 4 of 10 courses could be ordered; no plan is printed.
+Courses that can never be taken (in or behind the cycle): PRG2 DSA WEB OS AI PRJ
+[exit status: 2 (2 = no valid order, as designed)]
+
+################ Q2(d) control: deliberately leaky stack (LeakSanitizer must complain) ################
+
+=================================================================
+==215==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7f2db6efe548 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x55da0e085396 in LeakyStack::push(int) /home/claude/exam/leak_control.cpp:6
+    #2 0x55da0e0852f8 in main /home/claude/exam/leak_control.cpp:9
+[exit status: non-zero = leak detected]
